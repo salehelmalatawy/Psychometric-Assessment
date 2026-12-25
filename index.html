@@ -163,13 +163,13 @@ function welcome(){
  <div class="card"><h2 style="font-size:24px">Your details</h2>
   <label class="f" for="iName">Full name</label><input type="text" id="iName" autocomplete="name">
   <label class="f" for="iEmail">Email</label><input type="email" id="iEmail" autocomplete="email">
-  <label class="f" for="iPos">Position</label><input type="text" id="iPos" placeholder="The position you applied for or hold">
+  <label class="f" for="iPos">Position</label><input type="text" id="iPos" placeholder="The position you applied for, hold or are aiming for">
   <label class="f" for="iRef">Reference number <span class="info">(if you were given one)</span></label><input type="text" id="iRef">
   <label class="f" for="iLevel">Career level</label><select id="iLevel"><option value="">Choose…</option>${LV.map(k=>`<option value="${k}">${LEVELS[k].n} – ${LEVELS[k].d}</option>`).join('')}</select>
-  <label class="f" for="iPurpose">Why are you taking this assessment?</label><select id="iPurpose"><option value="">Choose…</option><option value="recruitment">I have applied for a position</option><option value="onboarding">I have recently joined the organisation</option></select>
+  <label class="f" for="iPurpose">Why are you taking this assessment?</label><select id="iPurpose"><option value="">Choose…</option><option value="recruitment">I have applied for a position</option><option value="onboarding">I have recently joined a company / corporation / organisation</option><option value="development">I want to understand my own strengths and development areas</option></select>
   <label class="chk"><input type="checkbox" id="iOk"><span>I understand that my answers are saved and shared only with the people responsible for this process, that they support a human decision and do not decide anything on their own, and that I will complete the assessment myself.</span></label>
   <p class="err" id="err" role="alert"></p><button class="btn" id="go" type="button" style="width:100%">Begin the assessment →</button></div></div>`;
- const L=P.get('level'),U=P.get('purpose');if(L&&LEVELS[L])$('#iLevel').value=L;if(U==='recruitment'||U==='onboarding')$('#iPurpose').value=U;
+ const L=P.get('level'),U=P.get('purpose');if(L&&LEVELS[L])$('#iLevel').value=L;if(['recruitment','onboarding','development'].includes(U))$('#iPurpose').value=U;
  if(P.get('position'))$('#iPos').value=P.get('position');if(P.get('ref'))$('#iRef').value=P.get('ref');
  if(lock)['#iLevel','#iPurpose'].forEach(s=>{if($(s).value)$(s).disabled=true});
  const setMin=()=>{const lv=$('#iLevel').value||'M';st.rec.level=lv;$('#mins').textContent=TIMES.cog+TIMES.sjt+TIMES.ei+12+CASES[lv].min+(lv==='S'||lv==='E'?3:0);document.querySelector('[data-pm=case]').textContent=CASES[lv].min+' min'};
